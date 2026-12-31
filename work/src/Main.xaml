@@ -1,0 +1,205 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Chirp  ·  英语与日语口语陪练" Width="1120" Height="772" MinWidth="896" MinHeight="635" WindowStartupLocation="CenterScreen" Background="#F3F6F5"
+ FontFamily="Segoe UI, Microsoft YaHei UI" Foreground="#183E3B" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+  <SolidColorBrush x:Key="green" Color="#087764"/>
+  <SolidColorBrush x:Key="gray" Color="#647B78"/>
+  <Style TargetType="Button">
+   <Setter Property="FocusVisualStyle" Value="{DynamicResource {x:Static SystemParameters.FocusVisualStyleKey}}"/>
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#1E534C"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="BorderBrush" Value="#D8E4E0"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="13,8"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="b" CornerRadius="12" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+      <Grid><Border x:Name="tint" Margin="-5,-3" CornerRadius="9"/><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Grid>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="tint" Property="Background" Value="#14088B75"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value=".73"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value=".43"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+    <Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="#19433E"/><Setter Property="Padding" Value="10,7"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Height" Value="37"/><Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#D4E1DE"/><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+     <Grid>
+      <ToggleButton x:Name="toggle" ClickMode="Press" Focusable="False" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+       <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+        <Border CornerRadius="10" Background="#F4F8F7" BorderBrush="#DBE6E2" BorderThickness="1"><Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0" Data="M0,0 L5,5 10,0" Stroke="#52807A" StrokeThickness="1.6"/></Border>
+       </ControlTemplate></ToggleButton.Template>
+      </ToggleButton>
+      <ContentPresenter Margin="12,0,30,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}"/>
+      <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+       <Border MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="9" Background="White" Padding="5" BorderThickness="1" BorderBrush="#BCD3CF" MaxHeight="320"><ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer></Border>
+      </Popup>
+     </Grid>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="9,6"/></Style>
+  <Style TargetType="CheckBox"><Setter Property="Margin" Value="0,5"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Foreground" Value="#214A45"/><Setter Property="Cursor" Value="Hand"/></Style>
+ </Window.Resources>
+ <Grid Margin="24,0,24,22">
+  <Grid.RowDefinitions><RowDefinition Height="79"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <DockPanel VerticalAlignment="Center" LastChildFill="False">
+   <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+    <Viewbox Width="41" Height="42"><Canvas Width="44" Height="44">
+      <Path Fill="#087764" Data="M2,39 Q5,33 5,26 C-1,9 15,0 27,5 Q36,8 37,18 L43,22 37,25 Q33,41 13,36 Z"/>
+      <Ellipse Fill="White" Width="5.5" Height="5.5" Canvas.Left="25" Canvas.Top="14"/>
+      <Path Stroke="White" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M11,19L11,24 M16,16L16,28 M21,21L21,25"/>
+    </Canvas></Viewbox>
+    <TextBlock Text="Chirp" FontSize="28" FontFamily="Segoe UI" FontWeight="Bold" Margin="6,-2,0,0" VerticalAlignment="Center"/>
+    <Border CornerRadius="12" Margin="16,0,0,0" Background="White" BorderBrush="#D5E3DF" BorderThickness="1" Padding="3" VerticalAlignment="Center">
+     <StackPanel Orientation="Horizontal">
+      <Button x:Name="UseEn" Padding="12,5" FontWeight="SemiBold" Content="英语" ToolTip="切换到英语口语"/>
+      <Button x:Name="UseJa" Padding="12,5" FontWeight="SemiBold" Content="日语" ToolTip="切换到日语口语"/>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+    <Button x:Name="History"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="17" Margin="0,1,7,0"/><TextBlock Text="练习记录"/></StackPanel></Button>
+    <Button x:Name="Settings"><StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="17" Margin="0,1,7,0"/><TextBlock Text="设置"/></StackPanel></Button>
+   </StackPanel>
+  </DockPanel>
+  <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="#E2EBE8" CornerRadius="15" Padding="4">
+   <StackPanel Orientation="Horizontal">
+    <Button x:Name="Friend" Width="128" FontWeight="DemiBold"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BD;" FontSize="17" Margin="0,2,8,0"/><TextBlock Text="朋友聊天"/></StackPanel></Button>
+    <Button x:Name="Tutor" Width="128" FontWeight="DemiBold"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7BE;" FontSize="17" Margin="0,2,8,0"/><TextBlock Text="外教训练"/></StackPanel></Button>
+   </StackPanel>
+  </Border>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="18"/><ColumnDefinition Width=".422*" MinWidth="275" MaxWidth="338"/></Grid.ColumnDefinitions>
+   <Border CornerRadius="23" Background="White" BorderBrush="#DFE8E6" BorderThickness="1">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Background="#DCF2ED" CornerRadius="22,22,0,0" x:Name="Stage" Height="207" ClipToBounds="True">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="34*"/><ColumnDefinition Width="66*"/></Grid.ColumnDefinitions>
+       <Viewbox Stretch="Fill" Grid.ColumnSpan="2" VerticalAlignment="Bottom" Height="{Binding ActualHeight,ElementName=Stage}">
+        <Canvas Width="740" Height="207">
+         <Ellipse Width="76" Height="76" Fill="#FFDF93" Canvas.Left="38" Canvas.Top="20"/>
+         <Path Fill="#FAFFFB" Data="M4,72 Q5,62 19,62 Q23,46 41,52 Q53,50 57,62 Q78,62 78,72 Z M168,45 Q170,38 183,38 Q191,18 210,28 Q215,31 217,36 Q232,35 234,45 Z M598,35 Q599,28 613,28 Q625,10 636,28 Q649,28 651,35 Z"/>
+         <Path Fill="#B0DED2" Data="M0,141 Q76,94 181,137 Q218,152 315,139 Q375,130 444,148 Q546,173 645,120 Q697,96 740,105 L740,207 0,207Z"/>
+         <Path Fill="#93C8B8" Data="M583,176 L583,117 609,117 609,135 622,135 622,81 641,81 641,61 654,61 654,133 673,133 673,109 706,109 706,174 Z"/>
+         <Path Fill="#75B59E" Data="M0,152 Q55,147 95,168 Q185,138 340,181 Q530,162 655,172 Q706,164 740,136 L740,207 0,207Z"/>
+         <Path Fill="#54A589" Data="M0,180 Q24,137 53,172 Q82,150 103,191 L0,201Z M626,196 Q627,156 673,164 Q675,138 703,141 Q715,110 740,124 L740,207 630,207Z"/>
+         <Path Fill="#BDDDA8" Data="M0,192 Q89,171 267,186 Q413,160 627,186 Q710,183 740,196 L740,207 0,207Z"/>
+         <Path Fill="#318774" Data="M0,207 L0,102 Q24,105 26,153 Q26,118 46,121 Q61,137 39,170 Q71,146 73,167 Q75,187 45,207 Z M740,207 L740,97 Q712,99 719,150 Q702,118 689,128 Q679,139 699,163 Q675,147 657,155 Q653,178 690,207Z"/>
+         <Path Stroke="#87C5A9" StrokeThickness="3" Data="M8,125 L33,207 M29,190 L55,169 M726,131 L716,207 M716,186 L680,167"/>
+         <Path Fill="#FFF6CA" Data="M61,187 a4,4 0 1 1 1,0 M78,191 a3,3 0 1 1 1,0 M675,188 a4,4 0 1 1 1,0 M665,177 a3,3 0 1 1 1,0"/>
+         <Path Stroke="#4A9589" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M130,25 Q135,24 138,30 Q139,24 144,22 M150,15 Q154,14 157,19 Q159,13 164,13"/>
+        </Canvas>
+       </Viewbox>
+       <Viewbox Height="{Binding ActualHeight,ElementName=Stage}" Stretch="Uniform" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+        <Canvas Width="225" Height="207">
+         <Ellipse Width="142" Height="15" Canvas.Left="43" Canvas.Top="184" Fill="#84BF9D"/>
+         <Path Stroke="#D07C41" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M101,172 L99,189 L108,189 M137,171 L137,189 L146,189"/>
+         <Path Fill="#126B61" Data="M91,144 Q20,143 22,162 Q28,176 54,174 Q28,184 47,186 Q83,190 108,164 Z"/>
+         <Path Fill="#208D7C" Data="M66,113 Q65,64 107,53 Q150,42 170,75 Q182,92 178,119 Q195,163 153,177 Q106,194 72,167 Q54,151 66,113Z"/>
+         <Path Fill="#3BA58F" Data="M72,103 Q66,71 105,56 Q144,45 165,74 Q129,68 106,96Z"/>
+         <Path Fill="#FFF5DA" Data="M101,132 C102,95 133,75 151,77 Q175,79 179,119 Q194,164 150,176 Q119,185 96,170 Q91,154 101,132Z"/>
+         <Ellipse Fill="#19413B" Width="10" Height="14" Canvas.Left="130" Canvas.Top="96"/><Ellipse Fill="#19413B" Width="9" Height="13" Canvas.Left="163" Canvas.Top="95"/>
+         <Ellipse Fill="White" Width="3.6" Height="3.6" Canvas.Left="132" Canvas.Top="98"/><Ellipse Fill="White" Width="3.3" Height="3.3" Canvas.Left="164" Canvas.Top="97"/>
+         <Ellipse Fill="#FFB49C" Width="18" Height="9" Canvas.Left="116" Canvas.Top="114"/>
+         <Path Fill="#EE813F" Data="M143,112 Q154,106 165,114 Q154,134 143,112Z"/>
+         <Path Fill="#FFBC4D" Data="M141,112 Q151,100 165,112 Q156,120 141,112Z"/>
+         <Path Stroke="#115E55" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M107,58 Q98,40 110,43 Q117,42 118,58 M118,55 Q122,37 129,43 Q135,46 124,57"/>
+         <Path Fill="#0F756A" Data="M80,124 C46,113 43,144 70,162 Q95,177 111,144 Q92,149 80,124Z"/>
+         <Path Stroke="#51B69F" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M64,146 Q68,153 76,156 M76,143 Q80,149 87,150"/>
+         <Path Stroke="#B85437" StrokeThickness="14" Data="M63,107 C53,34 144,12 174,80"/>
+         <Path Stroke="#FF9963" StrokeThickness="11" Data="M62,103 C58,32 142,11 173,76"/>
+         <Rectangle Width="36" Height="48" RadiusX="17" RadiusY="17" Fill="#164F4D" Canvas.Left="57" Canvas.Top="84"/>
+         <Rectangle Width="32" Height="44" RadiusX="15" RadiusY="15" Fill="#E46643" Canvas.Left="51" Canvas.Top="85"/>
+         <Rectangle Width="28" Height="39" RadiusX="14" RadiusY="14" Fill="#FFA16A" Canvas.Left="50" Canvas.Top="86"/>
+         <Path Stroke="#FFF8DF" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M58,102 L58,109 M63,98 L63,113 M68,102 L68,109"/>
+         <Path Stroke="#197D6F" StrokeThickness="3.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M191,102 L202,96 M194,113 L211,113 M190,124 L201,129"/>
+        </Canvas>
+       </Viewbox>
+       <Border Grid.Column="1" Background="#FEFFFFFF" CornerRadius="21" Margin="0,14,36,18" VerticalAlignment="Center" Padding="19,12,18,14">
+        <StackPanel>
+         <DockPanel LastChildFill="False" Margin="0,0,0,4">
+          <TextBlock FontWeight="Bold" Text="Pip" Foreground="{StaticResource green}" VerticalAlignment="Center" FontSize="16"/>
+          <Button DockPanel.Dock="Right" x:Name="PlayOpen" ToolTip="听 Pip 说这句" Padding="7,4" Background="#E5F5EF"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE767;" FontSize="17"/></Button>
+          <Button DockPanel.Dock="Right" x:Name="Repeat" Margin="0,0,6,0" Padding="9,4" FontSize="13" Content="跟读" Background="#E5F5EF"/>
+          <Button DockPanel.Dock="Right" x:Name="KanaButton" Margin="0,0,6,0" Padding="9,4" FontSize="13" Content="假名" ToolTip="显示或隐藏日语读音提示" Visibility="Collapsed"/>
+         </DockPanel>
+         <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="PromptScroll"><StackPanel>
+          <TextBlock FontFamily="Georgia, Microsoft YaHei UI" FontSize="23" TextWrapping="Wrap" x:Name="Greeting" LineHeight="29"/>
+          <TextBlock x:Name="Reading" FontFamily="Yu Gothic UI, Meiryo" FontSize="14" Foreground="#167766" Margin="0,3,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+          <TextBlock x:Name="GreetZh" FontSize="13" Foreground="{StaticResource gray}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+         </StackPanel></ScrollViewer>
+        </StackPanel>
+       </Border>
+      </Grid>
+     </Border>
+     <ScrollViewer x:Name="ChatLog" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="22,14,22,12" CanContentScroll="False">
+      <StackPanel x:Name="Messages"/>
+     </ScrollViewer>
+     <Border Grid.Row="2" Padding="20,9,20,14" BorderThickness="0,1,0,0" BorderBrush="#E8EFEB">
+      <StackPanel>
+       <DockPanel x:Name="Editor" Visibility="Collapsed" Margin="0,3,0,10">
+        <Button x:Name="Send" DockPanel.Dock="Right" Background="#087764" Foreground="White" Content="发送" Margin="9,0,0,0"/>
+        <Border Background="#F3F7F6" BorderBrush="#BAD7CF" BorderThickness="1" CornerRadius="10" Padding="10,7">
+          <TextBox x:Name="Input" Background="Transparent" BorderThickness="0" FontSize="15" AcceptsReturn="False" TextWrapping="Wrap" MaxLines="3" MaxLength="450" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center" ToolTip="输入英语或中文，按 Enter 发送"/>
+        </Border>
+       </DockPanel>
+       <Grid Margin="0,0,0,9">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Button x:Name="English" Padding="8,5" FontSize="13" Content="字幕"/>
+         <Button x:Name="Translate" Padding="8,5" FontSize="13" Content="译文" Margin="4,0,0,0"/>
+        </StackPanel>
+        <TextBlock x:Name="Status" Foreground="#4E716C" FontSize="13" VerticalAlignment="Center" TextAlignment="Center" HorizontalAlignment="Center" MaxWidth="315" TextWrapping="Wrap" Margin="0,4"/>
+        <Button x:Name="StopPlay" HorizontalAlignment="Right" FontSize="13" Padding="8,5" Visibility="Collapsed" Foreground="#B7492A" Content="停止播放"/>
+       </Grid>
+       <Grid>
+        <Button x:Name="Keyboard" HorizontalAlignment="Left" Padding="12,10" VerticalAlignment="Center" ToolTip="键盘输入，可用中文求助" Background="#EFF5F3">
+          <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE765;" FontSize="19" Margin="0,0,7,0"/><TextBlock Text="打字"/></StackPanel>
+        </Button>
+        <Button x:Name="Mic" HorizontalAlignment="Center" Width="222" Height="55" Background="#087764" Foreground="White" ToolTip="点击或按 Ctrl + 空格开始 / 结束录音">
+         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock FontFamily="Segoe MDL2 Assets" x:Name="MicSymbol" Text="&#xE720;" FontSize="24" Margin="0,0,11,0" VerticalAlignment="Center"/>
+          <TextBlock x:Name="MicLabel" Text="点击说话" FontSize="17" FontWeight="DemiBold" VerticalAlignment="Center"/>
+          <StackPanel Orientation="Horizontal" x:Name="Bars" Height="27" VerticalAlignment="Center" Margin="12,0,0,0"/>
+         </StackPanel>
+        </Button>
+        <Button x:Name="Replay" HorizontalAlignment="Right" Background="#EFF5F3" Padding="12,10" VerticalAlignment="Center" ToolTip="回听最近一次录音">
+          <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE768;" FontSize="17" Margin="0,1,6,0"/><TextBlock Text="回听"/></StackPanel>
+        </Button>
+       </Grid>
+      </StackPanel>
+     </Border>
+    </Grid>
+   </Border>
+   <Border Grid.Column="2" Background="White" CornerRadius="22" BorderBrush="#DFE8E6" BorderThickness="1" Padding="20,19,20,17">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+      <Border BorderThickness="0,1,0,0" BorderBrush="#DFE8E6" Padding="0,14,0,12">
+       <DockPanel LastChildFill="False"><TextBlock x:Name="Stats" FontSize="13" Foreground="#57746F"/><TextBlock x:Name="Time" DockPanel.Dock="Right" FontWeight="SemiBold" Foreground="#42605D"/></DockPanel>
+      </Border>
+      <Button x:Name="Finish" Height="42" Background="#E5F3EE" Foreground="#116A5D" Content="结束并复盘" FontWeight="DemiBold"/>
+     </StackPanel>
+     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel>
+       <DockPanel LastChildFill="False">
+        <TextBlock Text="本次练习" FontWeight="Bold" FontSize="19" VerticalAlignment="Center"/>
+        <Button x:Name="NewRound" Content="换个话题" DockPanel.Dock="Right" FontSize="13" Foreground="#087764" Padding="7,6"/>
+       </DockPanel>
+       <TextBlock Text="场景" FontSize="13" Foreground="{StaticResource gray}" Margin="0,16,0,6"/>
+       <ComboBox x:Name="Scenes"/>
+       <TextBlock x:Name="LevelLabel" Text="英语水平" FontSize="13" Foreground="{StaticResource gray}" Margin="0,13,0,6"/>
+       <ComboBox x:Name="Level"/>
+       <Border BorderBrush="#E5EEEB" BorderThickness="0,1,0,0" Margin="0,20,0,0" Padding="0,17,0,0">
+        <StackPanel>
+         <TextBlock x:Name="TipsTitle" FontWeight="DemiBold" FontSize="16"/>
+         <StackPanel x:Name="Tips" Margin="0,6,0,0"/>
+        </StackPanel>
+       </Border>
+       <StackPanel x:Name="Recall"/>
+      </StackPanel>
+     </ScrollViewer>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>

@@ -1,0 +1,10 @@
+# Bundled speech assets, compiled programs, verification output and local snapshots.
+/outputs/
+/work/*
+!/work/src/
+!/work/build.ps1
+!/work/test.ps1
+!/work/icon.ps1
+!/work/references.ps1
+!/work/构建说明.txt
+!/work/VoiceJaTest.cs

@@ -1,0 +1,10 @@
+﻿Chirp 本机版源代码
+将压缩包解压到与 outputs 并列的 work 文件夹，保持下面的结构
+  work\src\
+  work\build.ps1
+  work\test.ps1
+  work\references.ps1
+  outputs\Chirp\
+outputs\Chirp 需要保留当前交付的语音文件、sherpa-onnx.dll、sherpa-onnx-c-api.dll、onnxruntime.dll 等依赖。模型沿用本机的 Ollama 缓存。
+关闭 Chirp 后，用 PowerShell 运行 work\build.ps1。编译需要本机已有的 Windows 10/11 SDK 的 Windows.winmd。日语朗读与假名依赖 Windows 的日语语言组件。脚本使用 Windows .NET Framework 4.8 自带的 x64 csc，编译原生 WPF 桌面程序，并在 work\check 生成离屏预览，测试模式切换与记录读写。
+work\test.ps1 使用合成语音测试英语和日语的聊天与外教模式并检查本地模型、语音识别、朗读生成、记忆提示与弹窗。会查询麦克风支持的输入格式，不会打开设备录制人声。只用于验证的会话数据放在 work\check。

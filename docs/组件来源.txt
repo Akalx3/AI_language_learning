@@ -1,0 +1,24 @@
+Chirp 本机版所用组件
+
+whisper.cpp v1.8.2 (Windows x64) · MIT
+https://github.com/ggml-org/whisper.cpp/releases/tag/v1.8.2
+SHA256 (whisper-bin-x64.zip) b1514ebc099765e39fa37eb780b92a140a94c86bb0b3b3d98226b38825979732
+
+Whisper multilingual Base · MIT
+https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-base.bin
+SHA256 60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe
+
+sherpa-onnx 1.12.17 · Apache-2.0
+https://www.nuget.org/packages/org.k2fsa.sherpa.onnx/1.12.17
+https://www.nuget.org/packages/org.k2fsa.sherpa.onnx.runtime.win-x64/1.12.17
+ONNX Runtime · MIT
+https://github.com/microsoft/onnxruntime
+
+Kokoro EN v0.19 · Apache-2.0
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2
+https://huggingface.co/hexgrad/Kokoro-82M
+See kokoro-en-v0_19/LICENSE. Phoneme data and bundled eSpeak NG functionality
+https://github.com/espeak-ng/espeak-ng
+https://github.com/k2-fsa/sherpa-onnx/tree/v1.12.17
+
+The local Ollama runtime and Qwen models are used from the existing installation. Neither is packaged with this copy.
